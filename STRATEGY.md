@@ -63,13 +63,18 @@ From `competition.yaml` (resolution criteria) and `RULES.txt`:
 
 ## Parameters (DEFAULT_PARAMS in strategy.ts)
 
+Chosen on the dev window over looser variants: the strict surge filter cut the dev loss
+from −1.43 SOL to −0.51 SOL and the drawdown from 14.7% to 5.1%. A snipe leg (early-launch
+buys with a rug filter) was built and swept too, but every snipe variant lost more than the
+surge-only bot (−0.53…−0.56 SOL vs −0.51 SOL), so it ships disabled (`maxSnipe: 0`).
+
 | Group | Values |
 | --- | --- |
 | Entry window / age | 24 slots, min age 240 slots |
-| Surge | net ≥ 0.8 SOL, buys ≥ 4, buyers ≥ 4, price +6%…+150%, near-high 96%, accel 1.2×, top buyer ≤ 60% |
+| Surge | net ≥ 3 SOL, buys ≥ 8, buyers ≥ 8, price +15%…+80%, near-high 96%, accel 1.5×, top buyer ≤ 60% |
 | Curve size | real SOL 1.5–90 |
-| Sizing | first 0.08 SOL, adds 0.08 SOL, max 0.4 SOL/position, min buy 0.012 SOL |
-| Exits | stop −15%, trail −18% (arms +8%), take-profit +50%, fade < −0.8 SOL/12 slots, max hold 1000 slots (unless +20%) |
+| Sizing | first 0.05 SOL, adds 0.05 SOL, max 0.25 SOL/position, min buy 0.012 SOL |
+| Exits | stop −12%, trail −12% (arms +8%), take-profit +200%, fade < −0.8 SOL/12 slots, max hold 2400 slots (unless +20%) |
 | Probes | 0.012 SOL, target 25 coins / 240 fills paced over 14400 s, max 1 at a time |
 | Caps | max 4 momentum positions, max exposure 6 SOL |
 

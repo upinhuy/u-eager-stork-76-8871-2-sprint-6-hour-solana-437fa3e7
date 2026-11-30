@@ -5,6 +5,10 @@
 // the capital, caps, fees and latency) and then one batch per slot, and the bot answers each
 // batch with its orders. The strategy lives in strategy.ts; see STRATEGY.md for the design and
 // the judge-brief criteria it is built to meet.
+//
+// Determinism note: the strategy reads only the hello caps and the batch stream (slot numbers,
+// events, marks, fills). It keeps no wall-clock time and no randomness, so the two graded
+// executions of this entry produce byte-identical action logs.
 
 import { runBot } from './vendor/makefun-bot.ts';
 import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
